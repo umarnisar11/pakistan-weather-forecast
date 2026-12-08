@@ -28,6 +28,7 @@ CITY_COORDS = {
     "Karachi": (24.8608, 67.0011),
     "Lahore": (31.5497, 74.3436),
     "Multan": (30.1575, 71.5249),
+    "Peshawar": (34.0151, 71.5249),
     "Quetta": (30.1798, 66.9750),
     "Rawalpindi": (33.5651, 73.0169),
     "Sialkot": (32.4945, 74.5229),
@@ -177,7 +178,7 @@ MUTED = "#a9bed6" if IS_NIGHT else "#47627f"
 CARD = "rgba(255,255,255,.09)" if IS_NIGHT else "rgba(255,255,255,.82)"
 BORDER = "rgba(148,197,255,.24)" if IS_NIGHT else "rgba(14,116,233,.20)"
 
-st.markdown(f"<style>.stApp{{background:{BG};color:{TEXT}}}.block-container{{max-width:1240px;padding-top:1.6rem;padding-bottom:3rem}}[data-testid='stMetric']{{background:{CARD};border:1px solid {BORDER};border-radius:22px;padding:18px;box-shadow:0 18px 44px rgba(0,0,0,.20)}}[data-testid='stMetricLabel']{{color:{MUTED};font-weight:800}}[data-testid='stMetricValue']{{font-size:2.15rem;font-weight:950}}div[data-testid='stVerticalBlockBorderWrapper']{{background:{CARD};border:1px solid {BORDER};border-radius:24px;box-shadow:0 18px 44px rgba(0,0,0,.18)}}.big-icon{{font-size:5.2rem;line-height:1;text-align:center;filter:drop-shadow(0 16px 24px rgba(0,0,0,.30))}}.center{{text-align:center}}.muted{{color:{MUTED}}}.hero-title{{font-size:clamp(2.4rem,5vw,4.4rem);font-weight:980;line-height:1.02;margin:.2rem 0}}.hero-sub{{font-size:1.08rem;color:{MUTED};line-height:1.65}}.badge{{display:inline-block;border-radius:999px;padding:7px 12px;background:linear-gradient(135deg,#0284c7,#14b8a6);color:white;font-weight:900;font-size:.86rem}}.stButton>button{{border-radius:999px;font-weight:850;border:1px solid {BORDER}}}</style>", unsafe_allow_html=True)
+st.markdown(f"<style>.stApp{{background:{BG};color:{TEXT}}}.block-container{{max-width:1240px;padding-top:1.6rem;padding-bottom:3rem}}[data-testid='stMetric']{{background:{CARD};border:1px solid {BORDER};border-radius:22px;padding:18px;box-shadow:0 18px 44px rgba(0,0,0,.20)}}[data-testid='stMetricLabel']{{color:{MUTED};font-weight:800}}[data-testid='stMetricValue']{{font-size:2.15rem;font-weight:950}}div[data-testid='stVerticalBlockBorderWrapper']{{background:{CARD};border:1px solid {BORDER};border-radius:24px;box-shadow:0 18px 44px rgba(0,0,0,.18)}}.big-icon{{font-size:5.2rem;line-height:1;text-align:center;filter:drop-shadow(0 16px 24px rgba(0,0,0,.30))}}.center{{text-align:center}}.muted{{color:{MUTED}}}.hero-title{{font-size:clamp(2.4rem,5vw,4.4rem);font-weight:980;line-height:1.02;margin:.2rem 0}}.hero-sub{{font-size:1.08rem;color:{MUTED};line-height:1.65}}.badge{{display:inline-block;border-radius:999px;padding:7px 12px;background:linear-gradient(135deg,#0284c7,#14b8a6);color:white;font-weight:900;font-size:.86rem}}.stButton>button{{border-radius:999px;font-weight:850;border:1px solid {BORDER}}}div[data-testid='stSelectbox'] label,div[data-testid='stRadio'] label{{color:{TEXT}!important;font-size:1.05rem!important;font-weight:950!important}}div[data-baseweb='select']>div{{background:{CARD}!important;border:1px solid {BORDER}!important;border-radius:18px!important;color:{TEXT}!important;min-height:52px}}div[data-testid='stRadio'] [role='radiogroup']{{gap:8px;flex-wrap:wrap}}div[data-testid='stRadio'] [role='radiogroup'] label{{background:{CARD};border:1px solid {BORDER};border-radius:999px;padding:8px 13px;box-shadow:0 10px 24px rgba(0,0,0,.16)}}h1,h2,h3{{letter-spacing:-.02em}}</style>", unsafe_allow_html=True)
 
 
 def condition(row):
@@ -221,9 +222,9 @@ st.write("")
 with st.container(border=True):
     c1, c2, c3 = st.columns([2.2, 1.4, 1])
     with c1:
-        city = st.selectbox("🏙️ Change city", sorted(CITY_COORDS), index=sorted(CITY_COORDS).index("Islamabad"))
+        city = st.selectbox("🏙️ Forecast city", sorted(CITY_COORDS), index=sorted(CITY_COORDS).index("Islamabad"))
     with c2:
-        forecast_days = st.select_slider("Forecast days", options=[3, 5, 7, 10, 14], value=7)
+        forecast_days = st.radio("📅 Forecast days", options=[3, 5, 7, 10, 14], index=2, horizontal=True, format_func=lambda d: f"{d} days")
     with c3:
         st.metric(f"{'🌙' if IS_NIGHT else '☀️'} {THEME_NAME} theme", LOCAL_NOW.strftime("%I:%M %p"), "Asia/Karachi")
 
